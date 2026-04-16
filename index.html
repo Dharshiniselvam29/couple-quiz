@@ -1,0 +1,204 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Couple Quiz ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.screen {
+  display: none;
+}
+
+.active {
+  display: block;
+}
+
+.container {
+  background: white;
+  width: 90%;
+  max-width: 500px;
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(20px);}
+  to {opacity:1;}
+}
+
+h1 {
+  color: #ff4d6d;
+}
+
+button {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.option {
+  background: #ffe6e6;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.option:hover {
+  background: #ffccd5;
+}
+
+.progress {
+  margin: 10px 0;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Start Screen -->
+<div class="container screen active" id="startScreen">
+  <h1>💖 Couple Quiz 💖</h1>
+  <input type="text" id="username" placeholder="Enter your name ❤️"><br><br>
+  <button onclick="startQuiz()">Start Game</button>
+</div>
+
+<!-- Quiz Screen -->
+<div class="container screen" id="quizScreen">
+  <div class="progress" id="progress"></div>
+  <h2 id="question"></h2>
+  <div id="options"></div>
+</div>
+
+<!-- Result Screen -->
+<div class="container screen" id="resultScreen">
+  <h1>🎉 Result 🎉</h1>
+  <p id="finalResult"></p>
+  <button onclick="restart()">Play Again 🔁</button>
+</div>
+
+<script>
+let questions = [
+  {
+    q: "Choose our First meeting date?",
+    options: ["Jan 21", "Feb 22", "Jan 24", "Jan 22"],
+    answer: 3
+  },
+  {
+    q: "Choose our First Kiss on ?",
+    options: ["Apr 20", "Apr 21", "Apr 23", "Apr 24"],
+    answer: 0
+  },
+  {
+    q: "Choose the Year that you proposed me?",
+    options: ["2021", "2022", "2023", "2024"],
+    answer: 1
+  },
+  {
+    q: "First gift I gave you on ?",
+    options: ["Dec 4", "Nov 30", "Dec 1", "Dec 3"],
+    answer: 1
+  },
+  {
+    q: "First gift U gave Me ?",
+    options: ["Flowers", "Dress", "Chocolate", "Food"],
+    answer: 2
+  },
+  {
+    q: "Where was our first outing?",
+    options: ["Beach", "Temple", "Park", "Movie"],
+    answer: 2
+  
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+let username = "";
+
+function startQuiz() {
+  username = document.getElementById("username").value || "Player";
+  showScreen("quizScreen");
+  loadQuestion();
+}
+
+function loadQuestion() {
+  let q = questions[currentQ];
+  document.getElementById("question").innerText = q.q;
+  document.getElementById("progress").innerText = 
+    "Question " + (currentQ+1) + "/" + questions.length;
+
+  let optionsHTML = "";
+  q.options.forEach((opt, index) => {
+    optionsHTML += `<div class="option" onclick="selectOption(${index})">${opt}</div>`;
+  });
+
+  document.getElementById("options").innerHTML = optionsHTML;
+}
+
+function selectOption(index) {
+  if (index === questions[currentQ].answer) {
+    score++;
+  }
+
+  currentQ++;
+
+  if (currentQ < questions.length) {
+    loadQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  showScreen("resultScreen");
+
+  let message = "";
+  if (score === questions.length) message = "💯 Perfect Match ❤️";
+  else if (score >= 2) message = "😍 Good Understanding";
+  else message = "😅 Try again!";
+
+  let resultText = username + ", your score is " + score + "/" + questions.length + " - " + message;
+
+  document.getElementById("finalResult").innerText = resultText;
+
+  localStorage.setItem("lastScore", resultText);
+}
+
+function restart() {
+  currentQ = 0;
+  score = 0;
+  showScreen("startScreen");
+}
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+</script>
+
+</body>
+</html>
+```
+
+
